@@ -564,7 +564,7 @@ int main(int argc, char *argv[])
 		nvmlLibrary = LoadLibraryA("nvml.dll");
 		nvmlInitPtr = (nvmlInit_t)GetProcAddress(nvmlLibrary, "nvmlInit");
 #else
-		void *nvmlLibrary = dlopen("libnvidia-ml.so", RTLD_LAZY);
+		nvmlLibrary = dlopen("libnvidia-ml.so", RTLD_LAZY);
 		nvmlInitPtr = (nvmlInit_t)dlsym(nvmlLibrary, "nvmlInit");
 #endif
 		if (!nvmlInitPtr)
@@ -629,7 +629,7 @@ int main(int argc, char *argv[])
 		{ trayInstance->menu->text = "Hide"; tray_update(trayInstance); glfwShowWindow(glfwWindow); },
 		new tray_menu_item[5]{
 			{hideToggleText, 0, 0, [](tray_menu_item *item)
-			 { if (item->text == "Hide") { item->text = "Show"; tray_update(tray_get_instance()); glfwHideWindow(glfwWindow); } 
+			 { if (item->text == "Hide") { item->text = "Show"; tray_update(tray_get_instance()); glfwHideWindow(glfwWindow); }
 			   else { item->text = "Hide"; tray_update(tray_get_instance()); glfwShowWindow(glfwWindow); } }},
 			{"-", 0, 0, nullptr},
 			{"Quit", 0, 0, [](tray_menu_item *item)
